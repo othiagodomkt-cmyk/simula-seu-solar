@@ -46,11 +46,11 @@
 }
 
 :root {
-  /* Design: Minimalismo Sustentável - Cores Primárias */
-  --primary: #1B4332; /* Verde escuro - confiança, sustentabilidade */
-  --primary-foreground: #F8F9FA; /* Branco/cinza claro */
-  --accent: #FF8C42; /* Laranja quente - energia, destaque */
-  --accent-foreground: #FFFFFF;
+  /* Design: Simulador Solar - Cores Primárias */
+  --primary: #1E40AF; /* Azul forte - confiança, profissionalismo */
+  --primary-foreground: #FFFFFF;
+  --accent: #F59E0B; /* Laranja/Amarelo - destaque, energia */
+  --accent-foreground: #111827;
   
   --sidebar-primary: #1B4332;
   --sidebar-primary-foreground: #F8F9FA;

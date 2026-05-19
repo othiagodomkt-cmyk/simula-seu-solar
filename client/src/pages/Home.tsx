@@ -1,362 +1,235 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ArrowRight, Check, Sun, Leaf, Zap, Globe } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 /**
- * Design: Minimalismo Sustentável
- * - Tipografia forte (Poppins para títulos, Inter para corpo)
- * - Paleta: Verde escuro (#1B4332), Laranja (#FF8C42), Branco
- * - Layout assimétrico com espaço em branco generoso
- * - Animações suaves e transições de 300ms
+ * Design: Landing Page Simulador Solar
+ * Estrutura dos 11 pontos:
+ * 1. Headline - economia no RJ
+ * 2. Subtítulo - análise personalizada
+ * 3. Prova/Objeção - veja números antes do vendedor
+ * 4. CTA Principal - link Tally
+ * 5. Benefícios - o que vai descobrir
+ * 6. Para quem é - filtro de cliente
+ * 7. Para quem não é - aumenta conversão
+ * 8. Autoridade - dados reais
+ * 9. Como funciona - 3 passos
+ * 10. CTA Final - reforço
+ * 11. Frase final - fechamento emocional
  */
 
 export default function Home() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    setEmail("");
-    setTimeout(() => setSubmitted(false), 3000);
-  };
+  const tallyLink = "https://tally.so/r/nPWZEJ"; // Substitua pelo seu link real
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-white text-gray-900">
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border">
-        <div className="container flex items-center justify-between py-4">
-          <div className="flex items-center gap-2">
-            <Sun className="w-8 h-8 text-accent" />
-            <span className="text-2xl font-bold text-primary">SolarEnergy</span>
-          </div>
-          <div className="hidden md:flex gap-8">
-            <a href="#beneficios" className="text-foreground hover:text-primary transition-colors">
-              Benefícios
-            </a>
-            <a href="#processo" className="text-foreground hover:text-primary transition-colors">
-              Processo
-            </a>
-            <a href="#contato" className="text-foreground hover:text-primary transition-colors">
-              Contato
-            </a>
-          </div>
+      <nav className="sticky top-0 z-50 bg-white border-b border-gray-200">
+        <div className="container mx-auto px-4 md:px-6 flex items-center justify-between py-4">
+          <div className="text-2xl font-bold text-yellow-500">☀️ SimulaSolar</div>
+          <a href={tallyLink} className="text-sm font-semibold text-blue-600 hover:text-blue-700">
+            Simular Agora
+          </a>
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        <div className="container grid md:grid-cols-2 gap-12 items-center py-20 md:py-32">
-          {/* Left: Content */}
-          <div className="space-y-8 animate-fade-in">
-            <div className="space-y-4">
-              <h1 className="text-primary leading-tight">
-                Energia Solar para seu Futuro
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-lg">
-                Reduza suas contas de energia em até 80% com painéis solares de alta eficiência. Investimento inteligente, retorno garantido.
-              </p>
-            </div>
+      {/* 1. HEADLINE */}
+      <section className="bg-white py-12 md:py-16">
+        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-6">
+            Descubra quanto sua empresa, condomínio ou imóvel pode economizar com energia solar no RJ — em poucos minutos
+          </h1>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button
-                size="lg"
-                className="bg-accent hover:bg-accent/90 text-white font-semibold transition-all duration-300 hover:scale-105"
-              >
-                Solicitar Orçamento
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-primary text-primary hover:bg-primary/5 font-semibold"
-              >
-                Saiba Mais
-              </Button>
-            </div>
+          {/* 2. SUBTÍTULO */}
+          <p className="text-xl text-gray-700 mb-8 leading-relaxed">
+            Receba uma análise personalizada baseada na sua conta de luz e entenda, com números reais, se vale a pena investir em energia solar — sem visita técnica e sem compromisso.
+          </p>
 
-            {/* Trust Indicators */}
-            <div className="flex gap-6 pt-4">
-              <div className="flex items-center gap-2">
-                <Check className="w-5 h-5 text-accent" />
-                <span className="text-sm font-medium">10+ anos de experiência</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check className="w-5 h-5 text-accent" />
-                <span className="text-sm font-medium">500+ clientes satisfeitos</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: Image */}
-          <div className="relative h-96 md:h-full hidden md:block">
-            <img
-              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663161527408/ABd9di7eZSCG3AvASSNyvh/hero-solar-panels-VU9ME2nb57WnpyJD6t5P3g.webp"
-              alt="Painéis solares em telhado"
-              className="w-full h-full object-cover rounded-lg shadow-xl"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-lg" />
-          </div>
-        </div>
-
-        {/* Diagonal Divider */}
-        <div
-          className="absolute bottom-0 left-0 right-0 h-24 bg-secondary"
-          style={{
-            clipPath: "polygon(0 40%, 100% 0, 100% 100%, 0 100%)",
-          }}
-        />
-      </section>
-
-      {/* Benefits Section */}
-      <section id="beneficios" className="relative py-20 md:py-32 bg-secondary">
-        <div className="container space-y-16">
-          <div className="text-center space-y-4 max-w-2xl mx-auto">
-            <h2 className="text-primary">Por que Energia Solar?</h2>
-            <p className="text-lg text-muted-foreground">
-              Descubra os benefícios que transformarão sua vida e sua carteira
+          {/* 3. PROVA / QUEBRA DE OBJEÇÃO */}
+          <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6 mb-8 rounded">
+            <p className="text-gray-800 font-semibold mb-2">
+              🧠 A maioria das pessoas só descobre os números reais depois de falar com um vendedor.
+            </p>
+            <p className="text-gray-700">
+              Aqui você vê primeiro se faz sentido — antes de qualquer proposta.
             </p>
           </div>
 
-          {/* Benefits Grid */}
-          <div className="grid md:grid-cols-2 gap-8">
-            {[
-              {
-                icon: Zap,
-                title: "Reduza suas Contas",
-                description: "Economize até 80% em suas contas de energia elétrica mensais",
-              },
-              {
-                icon: Leaf,
-                title: "Energia Limpa",
-                description: "Contribua para um planeta mais sustentável e limpo",
-              },
-              {
-                icon: Globe,
-                title: "Independência Energética",
-                description: "Produza sua própria energia e seja independente",
-              },
-              {
-                icon: Sun,
-                title: "Valorização do Imóvel",
-                description: "Aumente o valor de sua propriedade significativamente",
-              },
-            ].map((benefit, idx) => {
-              const Icon = benefit.icon;
-              return (
-                <Card
-                  key={idx}
-                  className="p-8 border-border hover:shadow-lg transition-all duration-300 hover:translate-y-[-4px] bg-white"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 bg-accent/10 rounded-lg">
-                      <Icon className="w-6 h-6 text-accent" />
-                    </div>
-                    <div className="space-y-2">
-                      <h3 className="font-bold text-primary">{benefit.title}</h3>
-                      <p className="text-muted-foreground text-sm">
-                        {benefit.description}
-                      </p>
-                    </div>
-                  </div>
-                </Card>
-              );
-            })}
-          </div>
-
-          {/* Benefits Image */}
-          <div className="mt-12 flex justify-center">
-            <img
-              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663161527408/ABd9di7eZSCG3AvASSNyvh/benefits-solar-energy-iiUQYaJyX4K2Tmyyx4V9wp.webp"
-              alt="Benefícios da energia solar"
-              className="max-w-2xl w-full rounded-lg shadow-lg"
-            />
-          </div>
+          {/* 4. CTA PRINCIPAL */}
+          <a href={tallyLink} className="inline-block mb-12">
+            <Button
+              size="lg"
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg px-8 py-6 rounded-lg transition-all duration-300 hover:scale-105 shadow-lg"
+            >
+              QUERO MINHA SIMULAÇÃO GRATUITA
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Button>
+          </a>
         </div>
       </section>
 
-      {/* Process Section */}
-      <section id="processo" className="py-20 md:py-32 bg-background">
-        <div className="container space-y-16">
-          <div className="text-center space-y-4 max-w-2xl mx-auto">
-            <h2 className="text-primary">Como Funciona</h2>
-            <p className="text-lg text-muted-foreground">
-              Processo simples e transparente em 3 etapas
-            </p>
-          </div>
+      {/* 5. SEÇÃO DE BENEFÍCIOS */}
+      <section className="bg-gray-50 py-12 md:py-16">
+        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            O que você vai descobrir:
+          </h2>
+          <p className="text-gray-600 mb-8">Números reais baseados na sua conta de luz</p>
 
-          {/* Process Image */}
-          <div className="flex justify-center">
-            <img
-              src="https://d2xsxph8kpxj0f.cloudfront.net/310519663161527408/ABd9di7eZSCG3AvASSNyvh/solar-installation-process-mky56Wb2vLZCGKvZt3Mrnd.webp"
-              alt="Processo de instalação"
-              className="max-w-4xl w-full rounded-lg shadow-lg"
-            />
-          </div>
-
-          {/* Process Steps */}
-          <div className="grid md:grid-cols-3 gap-8 mt-12">
+          <div className="space-y-4">
             {[
-              {
-                number: "1",
-                title: "Avaliação",
-                description: "Analisamos seu imóvel e necessidades energéticas",
-              },
-              {
-                number: "2",
-                title: "Instalação",
-                description: "Nossos especialistas instalam seu sistema solar",
-              },
-              {
-                number: "3",
-                title: "Monitoramento",
-                description: "Acompanhamos o desempenho em tempo real",
-              },
-            ].map((step, idx) => (
-              <div key={idx} className="text-center space-y-4">
-                <div className="w-16 h-16 bg-accent text-white rounded-full flex items-center justify-center mx-auto font-bold text-2xl">
-                  {step.number}
-                </div>
-                <h3 className="font-bold text-primary text-lg">{step.title}</h3>
-                <p className="text-muted-foreground">{step.description}</p>
+              "Quanto pode economizar por mês",
+              "Quanto tempo leva para o sistema se pagar",
+              "Se vale a pena no seu caso específico",
+              "Como funcionaria o financiamento (sem entrada, quando aplicável)",
+              "Quanto você deixa de pagar para a concessionária ao longo dos anos",
+            ].map((benefit, idx) => (
+              <div key={idx} className="flex items-start gap-4 p-4 bg-white rounded-lg border border-gray-200">
+                <CheckCircle2 className="w-6 h-6 text-orange-500 flex-shrink-0 mt-1" />
+                <p className="text-gray-800 font-medium text-lg">{benefit}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section
-        className="relative py-20 md:py-32 bg-primary text-white overflow-hidden"
-        style={{
-          backgroundImage:
-            "url('https://d2xsxph8kpxj0f.cloudfront.net/310519663161527408/ABd9di7eZSCG3AvASSNyvh/testimonial-background-ioSoaVK56BSv3BfPXgHfSo.webp')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <div className="absolute inset-0 bg-primary/85" />
-        <div className="container relative z-10 text-center space-y-8 max-w-2xl mx-auto">
-          <h2 className="text-white">Comece sua Jornada Solar Hoje</h2>
-          <p className="text-lg text-white/90">
-            Receba uma avaliação gratuita e descubra quanto você pode economizar
+      {/* 6. PARA QUEM É */}
+      <section className="bg-white py-12 md:py-16">
+        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
+            ⚡ Para quem é essa análise
+          </h2>
+
+          <p className="text-gray-700 mb-6 text-lg">
+            Essa análise é ideal para:
           </p>
-          <Button
-            size="lg"
-            className="bg-accent hover:bg-accent/90 text-primary font-bold transition-all duration-300 hover:scale-105"
-          >
-            Solicitar Avaliação Gratuita
-            <ArrowRight className="w-5 h-5 ml-2" />
-          </Button>
+
+          <div className="grid gap-4 mb-8">
+            {[
+              "Empresas com conta de luz acima de R$2.000/mês",
+              "Condomínios que querem reduzir custo das áreas comuns",
+              "Residências de alto consumo (ar-condicionado, piscina, etc.)",
+              "Pessoas que querem decidir com base em números reais",
+            ].map((item, idx) => (
+              <div key={idx} className="flex items-start gap-3 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                <span className="text-blue-600 font-bold text-xl flex-shrink-0">✓</span>
+                <p className="text-gray-800 text-lg">{item}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contato" className="py-20 md:py-32 bg-secondary">
-        <div className="container max-w-2xl mx-auto">
-          <div className="text-center space-y-4 mb-12">
-            <h2 className="text-primary">Entre em Contato</h2>
-            <p className="text-lg text-muted-foreground">
-              Preencha o formulário abaixo e nossa equipe entrará em contato em breve
-            </p>
-          </div>
+      {/* 7. PARA QUEM NÃO É */}
+      <section className="bg-gray-50 py-12 md:py-16">
+        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
+            🚫 Para quem NÃO é
+          </h2>
 
-          <Card className="p-8 bg-white border-border">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-4">
-                <input
-                  type="text"
-                  placeholder="Seu Nome"
-                  className="px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent transition-all"
-                  required
-                />
-                <input
-                  type="email"
-                  placeholder="Seu Email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent transition-all"
-                  required
-                />
+          <p className="text-gray-700 mb-6 text-lg">
+            Não é para:
+          </p>
+
+          <div className="grid gap-4">
+            {[
+              "Quem paga menos de R$300 de luz",
+              "Quem está só curioso sem intenção de avaliar",
+              "Quem não tem acesso à conta de luz",
+            ].map((item, idx) => (
+              <div key={idx} className="flex items-start gap-3 p-4 bg-red-50 rounded-lg border border-red-200">
+                <span className="text-red-600 font-bold text-xl flex-shrink-0">✕</span>
+                <p className="text-gray-800 text-lg">{item}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              <input
-                type="tel"
-                placeholder="Seu Telefone"
-                className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent transition-all"
-                required
-              />
-
-              <textarea
-                placeholder="Conte-nos sobre seu imóvel e necessidades"
-                rows={4}
-                className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent transition-all resize-none"
-              />
-
-              <Button
-                type="submit"
-                size="lg"
-                className="w-full bg-accent hover:bg-accent/90 text-white font-semibold transition-all duration-300"
-              >
-                Enviar Solicitação
-              </Button>
-
-              {submitted && (
-                <div className="p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 text-center animate-fade-in">
-                  ✓ Obrigado! Entraremos em contato em breve.
-                </div>
-              )}
-            </form>
+      {/* 8. AUTORIDADE */}
+      <section className="bg-white py-12 md:py-16">
+        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+          <Card className="p-8 bg-yellow-50 border-2 border-yellow-300">
+            <h3 className="text-2xl font-bold text-gray-900 mb-4">📊 Por que confiar em nossa análise?</h3>
+            <p className="text-lg text-gray-800 leading-relaxed">
+              Utilizamos dados reais de consumo e projeção de geração para estimar a economia com precisão antes de qualquer proposta técnica.
+            </p>
           </Card>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-primary text-white py-12">
-        <div className="container">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div className="space-y-4">
-              <div className="flex items-center gap-2">
-                <Sun className="w-6 h-6" />
-                <span className="font-bold text-lg">SolarEnergy</span>
+      {/* 9. COMO FUNCIONA */}
+      <section className="bg-gray-50 py-12 md:py-16">
+        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-12 text-center">
+            🔁 Como funciona
+          </h2>
+
+          <div className="space-y-8">
+            {[
+              {
+                step: "1",
+                title: "Você envia seus dados",
+                desc: "Você envia seus dados e, se possível, a conta de luz",
+              },
+              {
+                step: "2",
+                title: "Fazemos a análise",
+                desc: "Fazemos a análise inicial de economia",
+              },
+              {
+                step: "3",
+                title: "Você recebe a proposta",
+                desc: "Se fizer sentido, você recebe uma proposta técnica completa com valores e condições",
+              },
+            ].map((item, idx) => (
+              <div key={idx} className="flex gap-6">
+                <div className="flex-shrink-0">
+                  <div className="flex items-center justify-center h-12 w-12 rounded-full bg-orange-500 text-white font-bold text-lg">
+                    {item.step}
+                  </div>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">{item.title}</h3>
+                  <p className="text-gray-700 text-lg">{item.desc}</p>
+                </div>
               </div>
-              <p className="text-white/70 text-sm">
-                Transformando vidas através da energia solar sustentável
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <h4 className="font-bold">Empresa</h4>
-              <ul className="space-y-2 text-sm text-white/70">
-                <li><a href="#" className="hover:text-white transition-colors">Sobre Nós</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Serviços</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Blog</a></li>
-              </ul>
-            </div>
-
-            <div className="space-y-4">
-              <h4 className="font-bold">Suporte</h4>
-              <ul className="space-y-2 text-sm text-white/70">
-                <li><a href="#" className="hover:text-white transition-colors">FAQ</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Contato</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Termos</a></li>
-              </ul>
-            </div>
-
-            <div className="space-y-4">
-              <h4 className="font-bold">Legal</h4>
-              <ul className="space-y-2 text-sm text-white/70">
-                <li><a href="#" className="hover:text-white transition-colors">Privacidade</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Cookies</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Segurança</a></li>
-              </ul>
-            </div>
+            ))}
           </div>
+        </div>
+      </section>
 
-          <div className="border-t border-white/20 pt-8 text-center text-white/70 text-sm">
-            <p>&copy; 2026 SolarEnergy. Todos os direitos reservados. | Seguro com SSL 256-bit</p>
-          </div>
+      {/* 10. CTA FINAL */}
+      <section className="bg-blue-600 py-12 md:py-16">
+        <div className="container mx-auto px-4 md:px-6 max-w-3xl text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+            Descubra agora se você está pagando mais do que deveria na sua conta de luz
+          </h2>
+          <a href={tallyLink}>
+            <Button
+              size="lg"
+              className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold text-lg px-8 py-6 rounded-lg transition-all duration-300 hover:scale-105 shadow-lg"
+            >
+              ACESSAR SIMULADOR
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Button>
+          </a>
+        </div>
+      </section>
+
+      {/* 11. FRASE FINAL - FECHAMENTO EMOCIONAL */}
+      <section className="bg-gray-900 py-12 md:py-16">
+        <div className="container mx-auto px-4 md:px-6 max-w-3xl text-center">
+          <p className="text-2xl md:text-3xl font-bold text-white leading-relaxed">
+            Com o custo de energia subindo todos os anos, continuar pagando conta cheia virou a opção mais cara.
+          </p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-100 py-8 border-t border-gray-200">
+        <div className="container mx-auto px-4 md:px-6 text-center text-gray-600 text-sm">
+          <p>&copy; 2026 SimulaSolar. Todos os direitos reservados. | Seguro com SSL 256-bit</p>
         </div>
       </footer>
     </div>
