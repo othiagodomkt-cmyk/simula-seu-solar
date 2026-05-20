@@ -19,14 +19,14 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
  */
 
 export default function Home() {
-  const tallyLink = "https://tally.so/r/nPWZEJ"; // Substitua pelo seu link real
+  const tallyLink = "https://tally.so/r/D40R2b";
 
   return (
     <div className="min-h-screen bg-white text-gray-900">
       {/* Navigation */}
       <nav className="sticky top-0 z-50 bg-white border-b border-gray-200">
         <div className="container mx-auto px-4 md:px-6 flex items-center justify-between py-4">
-          <div className="text-2xl font-bold text-yellow-500">☀️ SimulaSolar</div>
+          <div className="text-2xl font-bold text-blue-600">☀️ Simula Seu Solar</div>
           <a href={tallyLink} className="text-sm font-semibold text-blue-600 hover:text-blue-700">
             Simular Agora
           </a>
@@ -46,7 +46,7 @@ export default function Home() {
           </p>
 
           {/* 3. PROVA / QUEBRA DE OBJEÇÃO */}
-          <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6 mb-8 rounded">
+          <div className="bg-green-50 border-l-4 border-green-400 p-6 mb-8 rounded">
             <p className="text-gray-800 font-semibold mb-2">
               🧠 A maioria das pessoas só descobre os números reais depois de falar com um vendedor.
             </p>
@@ -69,7 +69,7 @@ export default function Home() {
       </section>
 
       {/* 5. SEÇÃO DE BENEFÍCIOS */}
-      <section className="bg-gray-50 py-12 md:py-16">
+      <section className="bg-green-50 py-12 md:py-16">
         <div className="container mx-auto px-4 md:px-6 max-w-3xl">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
             O que você vai descobrir:
@@ -84,8 +84,8 @@ export default function Home() {
               "Como funcionaria o financiamento (sem entrada, quando aplicável)",
               "Quanto você deixa de pagar para a concessionária ao longo dos anos",
             ].map((benefit, idx) => (
-              <div key={idx} className="flex items-start gap-4 p-4 bg-white rounded-lg border border-gray-200">
-                <CheckCircle2 className="w-6 h-6 text-orange-500 flex-shrink-0 mt-1" />
+              <div key={idx} className="flex items-start gap-4 p-4 bg-white rounded-lg border border-green-200">
+                <CheckCircle2 className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
                 <p className="text-gray-800 font-medium text-lg">{benefit}</p>
               </div>
             ))}
@@ -149,7 +149,7 @@ export default function Home() {
       {/* 8. AUTORIDADE */}
       <section className="bg-white py-12 md:py-16">
         <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-          <Card className="p-8 bg-yellow-50 border-2 border-yellow-300">
+          <Card className="p-8 bg-green-50 border-2 border-green-300">
             <h3 className="text-2xl font-bold text-gray-900 mb-4">📊 Por que confiar em nossa análise?</h3>
             <p className="text-lg text-gray-800 leading-relaxed">
               Utilizamos dados reais de consumo e projeção de geração para estimar a economia com precisão antes de qualquer proposta técnica.
@@ -227,9 +227,9 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-100 py-8 border-t border-gray-200">
+      <footer className="bg-green-50 py-8 border-t border-green-200">
         <div className="container mx-auto px-4 md:px-6 text-center text-gray-600 text-sm">
-          <p>&copy; 2026 SimulaSolar. Todos os direitos reservados. | Seguro com SSL 256-bit</p>
+            <p>&copy; 2026 Simula Seu Solar. Todos os direitos reservados. | Seguro com SSL 256-bit</p>
         </div>
       </footer>
     </div>
