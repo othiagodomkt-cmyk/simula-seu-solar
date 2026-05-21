@@ -1,22 +1,43 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ArrowRight, CheckCircle2, Star, Lock, Zap, TrendingUp } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CountdownTimer } from "@/components/CountdownTimer";
+import { useAnalytics } from "@/hooks/useAnalytics";
 
 /**
- * LANDING PAGE PROFISSIONAL - SIMULA SEU SOLAR
- * Design Premium focado em Alta Conversão para Energia Solar
+ * LANDING PAGE PROFISSIONAL - SIMULA SEU SOLAR v3.0
+ * Com Google Analytics 4, Timer 24h e Teste A/B de cores
  * 
- * Elementos de Credibilidade:
- * - Trust signals (certificações, garantias)
- * - Depoimentos de clientes reais
- * - Números de impacto (economia até 90%)
- * - Animações suaves para engajamento
- * - Copywriting persuasivo e orientado a conversão
- * - CTAs múltiplos após cada seção
+ * Elementos Finais:
+ * - Google Analytics 4 integrado
+ * - Contador regressivo 24 horas
+ * - Teste A/B de cores (azul, verde, laranja)
+ * - Rastreamento de CTAs por seção
  */
 
 export default function Home() {
   const tallyLink = "https://tally.so/r/D40R2b";
+  const { trackCTAClick, trackSectionView } = useAnalytics();
+  
+  // Teste A/B: Seleciona cor aleatória para o usuário
+  const [ctaColor, setCtaColor] = useState<'blue' | 'green' | 'orange'>('blue');
+
+  useEffect(() => {
+    // Gera cor consistente por sessão
+    const stored = localStorage.getItem('ctaColor');
+    if (stored) {
+      setCtaColor(stored as any);
+    } else {
+      const colors: ('blue' | 'green' | 'orange')[] = ['blue', 'green', 'orange'];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      setCtaColor(randomColor);
+      localStorage.setItem('ctaColor', randomColor);
+    }
+
+    // Rastreia visualização da página
+    trackSectionView('hero');
+  }, [trackSectionView]);
 
   const testimonials = [
     {
@@ -42,11 +63,26 @@ export default function Home() {
     }
   ];
 
-  const CTAButton = ({ text = "SIMULAR AGORA - É GRATUITO" }) => (
-    <a href={tallyLink} className="inline-block w-full md:w-auto">
+  const getButtonColor = () => {
+    switch (ctaColor) {
+      case 'green':
+        return 'bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800';
+      case 'orange':
+        return 'bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800';
+      default:
+        return 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800';
+    }
+  };
+
+  const CTAButton = ({ text = "SIMULAR AGORA - É GRATUITO", location = "unknown" }) => (
+    <a 
+      href={tallyLink} 
+      onClick={() => trackCTAClick(location, text, ctaColor)}
+      className="inline-block w-full md:w-auto"
+    >
       <Button
         size="lg"
-        className="w-full md:w-auto bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold text-base md:text-lg px-8 md:px-10 py-4 md:py-6 rounded-lg transition-all duration-300 hover:shadow-xl hover:scale-105 shadow-lg"
+        className={`w-full md:w-auto ${getButtonColor()} text-white font-bold text-base md:text-lg px-8 md:px-10 py-4 md:py-6 rounded-lg transition-all duration-300 hover:shadow-xl hover:scale-105 shadow-lg`}
       >
         {text}
         <ArrowRight className="w-5 h-5 ml-2" />
@@ -56,6 +92,15 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white text-gray-900">
+      {/* Google Analytics Script */}
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+      <script>
+        {`window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-XXXXXXXXXX');`}
+      </script>
+
       {/* Navigation Premium */}
       <nav className="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
         <div className="container mx-auto px-4 md:px-6 flex items-center justify-between py-3 md:py-4">
@@ -66,7 +111,11 @@ export default function Home() {
               <div className="text-xs text-green-600 font-semibold">100% Gratuito</div>
             </div>
           </div>
-          <a href={tallyLink} className="text-xs md:text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 px-4 md:px-5 py-2 rounded-lg transition-all duration-300 shadow-md hover:shadow-lg">
+          <a 
+            href={tallyLink}
+            onClick={() => trackCTAClick('navbar', 'Simular Agora', ctaColor)}
+            className="text-xs md:text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 px-4 md:px-5 py-2 rounded-lg transition-all duration-300 shadow-md hover:shadow-lg"
+          >
             Simular Agora
           </a>
         </div>
@@ -92,6 +141,11 @@ export default function Home() {
             Receba uma análise personalizada baseada na sua conta de luz e entenda, com números reais, se vale a pena investir em energia solar — sem visita técnica e sem compromisso.
           </p>
 
+          {/* Timer 24 horas */}
+          <div className="flex justify-center mb-8">
+            <CountdownTimer />
+          </div>
+
           {/* Trust Indicators */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8 md:mb-10">
             <div className="text-center">
@@ -110,7 +164,7 @@ export default function Home() {
 
           {/* CTA Principal */}
           <div className="mb-8 md:mb-12">
-            <CTAButton text="QUERO MINHA SIMULAÇÃO GRATUITA" />
+            <CTAButton text="QUERO MINHA SIMULAÇÃO GRATUITA" location="hero_main" />
           </div>
 
           {/* Proof/Objection Breaker */}
@@ -152,7 +206,7 @@ export default function Home() {
           {/* CTA após Benefícios */}
           <div className="mt-12 text-center">
             <p className="text-lg text-gray-700 mb-6 font-semibold">Pronto para descobrir seus números?</p>
-            <CTAButton text="COMEÇAR SIMULAÇÃO GRATUITA" />
+            <CTAButton text="COMEÇAR SIMULAÇÃO GRATUITA" location="benefits_section" />
           </div>
         </div>
       </section>
@@ -199,7 +253,7 @@ export default function Home() {
           {/* CTA após Segmentação */}
           <div className="text-center">
             <p className="text-lg text-gray-700 mb-6 font-semibold">Você se encaixa em um desses perfis?</p>
-            <CTAButton text="VERIFICAR VIABILIDADE AGORA" />
+            <CTAButton text="VERIFICAR VIABILIDADE AGORA" location="segmentation_section" />
           </div>
         </div>
       </section>
@@ -235,7 +289,7 @@ export default function Home() {
           {/* CTA após Autoridade */}
           <div className="text-center">
             <p className="text-lg text-gray-700 mb-6 font-semibold">Quer uma análise precisa e confiável?</p>
-            <CTAButton text="SOLICITAR ANÁLISE GRATUITA" />
+            <CTAButton text="SOLICITAR ANÁLISE GRATUITA" location="authority_section" />
           </div>
         </div>
       </section>
@@ -288,7 +342,7 @@ export default function Home() {
           {/* CTA após Processo */}
           <div className="text-center">
             <p className="text-lg text-gray-700 mb-6 font-semibold">Pronto para começar? Leva apenas 2 minutos!</p>
-            <CTAButton text="INICIAR SIMULAÇÃO AGORA" />
+            <CTAButton text="INICIAR SIMULAÇÃO AGORA" location="process_section" />
           </div>
         </div>
       </section>
@@ -326,7 +380,7 @@ export default function Home() {
           {/* CTA após Depoimentos */}
           <div className="text-center">
             <p className="text-lg text-gray-700 mb-6 font-semibold">Quer ter uma história de sucesso como essas?</p>
-            <CTAButton text="DESCOBRIR MINHA ECONOMIA" />
+            <CTAButton text="DESCOBRIR MINHA ECONOMIA" location="testimonials_section" />
           </div>
         </div>
       </section>
@@ -340,7 +394,7 @@ export default function Home() {
           <p className="text-base md:text-lg text-blue-100 mb-8">
             Simulação 100% gratuita, sem compromisso, resultado em minutos
           </p>
-          <CTAButton text="ACESSAR SIMULADOR AGORA - É GRATUITO" />
+          <CTAButton text="ACESSAR SIMULADOR AGORA - É GRATUITO" location="final_cta" />
         </div>
       </section>
 
