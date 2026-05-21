@@ -9,10 +9,10 @@ import { ArrowRight, CheckCircle2, Star, Lock, Zap, TrendingUp } from "lucide-re
  * Elementos de Credibilidade:
  * - Trust signals (certificações, garantias)
  * - Depoimentos de clientes reais
- * - Números de impacto (economia, tempo payback)
+ * - Números de impacto (economia até 90%)
  * - Animações suaves para engajamento
  * - Copywriting persuasivo e orientado a conversão
- * - Paleta profissional: Verde escuro, Azul profundo, Laranja energético
+ * - CTAs múltiplos após cada seção
  */
 
 export default function Home() {
@@ -42,6 +42,18 @@ export default function Home() {
     }
   ];
 
+  const CTAButton = ({ text = "SIMULAR AGORA - É GRATUITO" }) => (
+    <a href={tallyLink} className="inline-block w-full md:w-auto">
+      <Button
+        size="lg"
+        className="w-full md:w-auto bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold text-base md:text-lg px-8 md:px-10 py-4 md:py-6 rounded-lg transition-all duration-300 hover:shadow-xl hover:scale-105 shadow-lg"
+      >
+        {text}
+        <ArrowRight className="w-5 h-5 ml-2" />
+      </Button>
+    </a>
+  );
+
   return (
     <div className="min-h-screen bg-white text-gray-900">
       {/* Navigation Premium */}
@@ -51,7 +63,7 @@ export default function Home() {
             <div className="text-2xl">☀️</div>
             <div>
               <div className="text-lg md:text-xl font-bold text-blue-900">Simula Seu Solar</div>
-              <div className="text-xs text-green-600 font-semibold">Análise Gratuita</div>
+              <div className="text-xs text-green-600 font-semibold">100% Gratuito</div>
             </div>
           </div>
           <a href={tallyLink} className="text-xs md:text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 px-4 md:px-5 py-2 rounded-lg transition-all duration-300 shadow-md hover:shadow-lg">
@@ -68,7 +80,7 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6 max-w-4xl relative z-10">
           <div className="text-center mb-8">
             <div className="inline-block bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-semibold mb-4 animate-pulse">
-              ✓ Análise 100% Gratuita e Sem Compromisso
+              ✓ Análise 100% Gratuita - Sem Compromisso - Resultado em Minutos
             </div>
           </div>
 
@@ -83,29 +95,23 @@ export default function Home() {
           {/* Trust Indicators */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8 md:mb-10">
             <div className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-blue-600">2.500+</div>
-              <div className="text-xs md:text-sm text-gray-600">Simulações Realizadas</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-green-600">78%</div>
+              <div className="text-2xl md:text-3xl font-bold text-green-600">Até 90%</div>
               <div className="text-xs md:text-sm text-gray-600">Economia Média</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-orange-600">4 anos</div>
-              <div className="text-xs md:text-sm text-gray-600">Payback Médio</div>
+              <div className="text-2xl md:text-3xl font-bold text-blue-600">3-5 anos</div>
+              <div className="text-xs md:text-sm text-gray-600">Retorno do Investimento</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl md:text-3xl font-bold text-orange-600">25+ anos</div>
+              <div className="text-xs md:text-sm text-gray-600">Vida Útil do Sistema</div>
             </div>
           </div>
 
           {/* CTA Principal */}
-          <a href={tallyLink} className="inline-block mb-8 md:mb-12 w-full md:w-auto">
-            <Button
-              size="lg"
-              className="w-full md:w-auto bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold text-base md:text-lg px-8 md:px-10 py-4 md:py-6 rounded-lg transition-all duration-300 hover:shadow-xl hover:scale-105 shadow-lg"
-            >
-              QUERO MINHA SIMULAÇÃO GRATUITA
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
-          </a>
+          <div className="mb-8 md:mb-12">
+            <CTAButton text="QUERO MINHA SIMULAÇÃO GRATUITA" />
+          </div>
 
           {/* Proof/Objection Breaker */}
           <div className="bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 rounded-lg p-4 md:p-6">
@@ -128,12 +134,12 @@ export default function Home() {
 
           <div className="grid md:grid-cols-2 gap-4 md:gap-6">
             {[
-              { icon: "💰", title: "Economia Mensal", desc: "Quanto você pode economizar por mês com energia solar" },
-              { icon: "⏱️", title: "Tempo de Retorno", desc: "Em quanto tempo o sistema se paga com a economia" },
-              { icon: "✅", title: "Viabilidade", desc: "Se realmente vale a pena investir no seu caso específico" },
-              { icon: "🏦", title: "Financiamento", desc: "Como funcionaria o financiamento (sem entrada, quando aplicável)" },
-              { icon: "📊", title: "Economia Anual", desc: "Quanto você deixa de pagar para a concessionária ao longo dos anos" },
-              { icon: "🎯", title: "Próximos Passos", desc: "Plano de ação personalizado se fizer sentido para você" }
+              { icon: "💰", title: "Economia Mensal Real", desc: "Quanto você economizará por mês com energia solar no seu caso específico" },
+              { icon: "⏱️", title: "Tempo Exato de Retorno", desc: "Em quantos anos o sistema se paga com a economia gerada" },
+              { icon: "✅", title: "Viabilidade Comprovada", desc: "Se realmente vale a pena investir no seu imóvel com dados técnicos" },
+              { icon: "🏦", title: "Opções de Financiamento", desc: "Simulação de financiamento com as melhores condições do mercado" },
+              { icon: "📊", title: "Economia Total Projetada", desc: "Quanto você economizará em 25 anos de operação do sistema" },
+              { icon: "🎯", title: "Próximos Passos Claros", desc: "Plano de ação personalizado com timeline e investimento necessário" }
             ].map((benefit, idx) => (
               <div key={idx} className="group p-6 bg-gradient-to-br from-gray-50 to-white rounded-lg border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300">
                 <div className="text-3xl mb-3">{benefit.icon}</div>
@@ -141,6 +147,12 @@ export default function Home() {
                 <p className="text-sm md:text-base text-gray-600">{benefit.desc}</p>
               </div>
             ))}
+          </div>
+
+          {/* CTA após Benefícios */}
+          <div className="mt-12 text-center">
+            <p className="text-lg text-gray-700 mb-6 font-semibold">Pronto para descobrir seus números?</p>
+            <CTAButton text="COMEÇAR SIMULAÇÃO GRATUITA" />
           </div>
         </div>
       </section>
@@ -183,6 +195,12 @@ export default function Home() {
               ))}
             </div>
           </div>
+
+          {/* CTA após Segmentação */}
+          <div className="text-center">
+            <p className="text-lg text-gray-700 mb-6 font-semibold">Você se encaixa em um desses perfis?</p>
+            <CTAButton text="VERIFICAR VIABILIDADE AGORA" />
+          </div>
         </div>
       </section>
 
@@ -207,12 +225,18 @@ export default function Home() {
             </div>
           </div>
 
-          <Card className="p-6 md:p-8 bg-gradient-to-r from-green-50 to-blue-50 border-2 border-green-300">
+          <Card className="p-6 md:p-8 bg-gradient-to-r from-green-50 to-blue-50 border-2 border-green-300 mb-12">
             <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">📊 Por que confiar em nossa análise?</h3>
             <p className="text-base md:text-lg text-gray-800 leading-relaxed">
-              Utilizamos dados reais de consumo e projeção de geração solar para estimar a economia com precisão antes de qualquer proposta técnica. Nossas simulações têm <span className="font-bold text-green-700">margem de erro inferior a 5%</span> em relação aos resultados reais.
+              Utilizamos dados reais de consumo e projeção de geração solar para estimar a economia com precisão antes de qualquer proposta técnica. Nossas simulações têm <span className="font-bold text-green-700">margem de erro inferior a 5%</span> em relação aos resultados reais, garantindo que você tome a melhor decisão.
             </p>
           </Card>
+
+          {/* CTA após Autoridade */}
+          <div className="text-center">
+            <p className="text-lg text-gray-700 mb-6 font-semibold">Quer uma análise precisa e confiável?</p>
+            <CTAButton text="SOLICITAR ANÁLISE GRATUITA" />
+          </div>
         </div>
       </section>
 
@@ -260,6 +284,12 @@ export default function Home() {
               </div>
             ))}
           </div>
+
+          {/* CTA após Processo */}
+          <div className="text-center">
+            <p className="text-lg text-gray-700 mb-6 font-semibold">Pronto para começar? Leva apenas 2 minutos!</p>
+            <CTAButton text="INICIAR SIMULAÇÃO AGORA" />
+          </div>
         </div>
       </section>
 
@@ -270,7 +300,7 @@ export default function Home() {
             ⭐ O que nossos clientes dizem
           </h2>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-6 mb-12">
             {testimonials.map((testimonial, idx) => (
               <div key={idx} className="bg-gradient-to-br from-gray-50 to-white p-6 rounded-lg border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300">
                 <div className="flex items-center gap-1 mb-4">
@@ -292,6 +322,12 @@ export default function Home() {
               </div>
             ))}
           </div>
+
+          {/* CTA após Depoimentos */}
+          <div className="text-center">
+            <p className="text-lg text-gray-700 mb-6 font-semibold">Quer ter uma história de sucesso como essas?</p>
+            <CTAButton text="DESCOBRIR MINHA ECONOMIA" />
+          </div>
         </div>
       </section>
 
@@ -302,17 +338,9 @@ export default function Home() {
             Descubra agora se você está pagando mais do que deveria
           </h2>
           <p className="text-base md:text-lg text-blue-100 mb-8">
-            Simulação gratuita, sem compromisso, resultado em minutos
+            Simulação 100% gratuita, sem compromisso, resultado em minutos
           </p>
-          <a href={tallyLink} className="inline-block w-full md:w-auto">
-            <Button
-              size="lg"
-              className="w-full md:w-auto bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold text-base md:text-lg px-8 md:px-10 py-4 md:py-6 rounded-lg transition-all duration-300 hover:shadow-xl hover:scale-105 shadow-lg"
-            >
-              ACESSAR SIMULADOR AGORA
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
-          </a>
+          <CTAButton text="ACESSAR SIMULADOR AGORA - É GRATUITO" />
         </div>
       </section>
 
@@ -323,7 +351,7 @@ export default function Home() {
             Com o custo de energia subindo todos os anos, continuar pagando conta cheia virou a opção mais cara.
           </p>
           <p className="text-base md:text-lg text-gray-400 mt-6">
-            Milhares de empresas, condomínios e residências já descobriram quanto podem economizar.
+            Milhares de empresas, condomínios e residências já descobriram quanto podem economizar. Você será o próximo?
           </p>
         </div>
       </section>
